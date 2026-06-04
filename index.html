@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Shop Welcome Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-color: #ffcc99;
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30,30 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0' fill='%23ffaa66' opacity='0.25'/%3E%3Cpath d='M70,70 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0' fill='%23ff9955' opacity='0.2'/%3E%3Cpath d='M90,20 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0' fill='%23ffbb77' opacity='0.22'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff8f0;
+            padding: 70px 60px;
+            border-radius: 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            width: 520px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .container:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+        }
+        h1 {
+            font-size: 52px;
+            color: #e6772e;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        .tip {
+            font-size: 26px;
+            color: #cc6622;
+            margin-bottom: 45px;
+            line-height: 1.5;
+        }
+        input[type="tel"] {
+            width: 100%;
+            padding: 22px;
+            font-size: 24px;
+            border: 2px solid #ffbb88;
+            border-radius: 16px;
+            margin-bottom: 35px;
+            outline: none;
+            transition: border 0.3s ease;
+        }
+        input[type="tel"]:focus {
+            border-color: #ff8833;
+        }
+        button {
+            width: 100%;
+            padding: 22px;
+            font-size: 26px;
+            background-color: #ff8833;
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #e6772e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome</h1>
+        <p class="tip">Enter your phone number to start shopping</p >
+        <form action="/page2" method="POST">
+            <input type="tel" name="phone" placeholder="Your Phone Number" required>
+            <button type="submit">Next</button>
+        </form>
+    </div>
+</body>
+</html>

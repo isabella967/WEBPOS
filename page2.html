@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Your Fruits</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-color: #ffcc99;
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30,30 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0' fill='%23ffaa66' opacity='0.25'/%3E%3Cpath d='M70,70 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0' fill='%23ff9955' opacity='0.2'/%3E%3Cpath d='M90,20 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0' fill='%23ffbb77' opacity='0.22'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            min-height: 100vh;
+            padding: 35px 25px;
+            overflow-y: auto;
+        }
+        .container {
+            background-color: #fff8f0;
+            padding: 40px 30px;
+            border-radius: 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            max-width: 440px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        h1 {
+            font-size: 38px;
+            color: #e6772e;
+            margin-bottom: 35px;
+            letter-spacing: 0.8px;
+        }
+        .fruit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            margin-bottom: 45px;
+        }
+        .fruit-item {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            text-align: left;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease;
+        }
+        .fruit-item:hover {
+            transform: translateY(-2px);
+        }
+        .fruit-item img {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .fruit-info {
+            flex: 1;
+        }
+        .fruit-name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .price, .stock {
+            font-size: 16px;
+            color: #555;
+            margin: 3px 0;
+        }
+        input[type="checkbox"] {
+            width: 26px;
+            height: 26px;
+            cursor: pointer;
+        }
+        input[type="number"] {
+            width: 55px;
+            padding: 8px;
+            font-size: 18px;
+            border: 1px solid #ffbb88;
+            border-radius: 8px;
+            text-align: center;
+        }
+        button {
+            padding: 18px 55px;
+            font-size: 24px;
+            background-color: #ff8833;
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #e6772e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Select Your Fruits & Quantity</h1>
+        <form action="/page3" method="POST">
+            <input type="hidden" name="phone" value="{{phone}}">
+            <div class="fruit-list">
+                <div class="fruit-item">
+                    <img src="https://image.so.com/ai/large/view?end=60&id=c9b6128ffa67c57f9dadd66fe6535a92&q=%E8%8B%B9%E6%9E%9Cpng&tab=all&srcg=imglist_img" alt="Apple">
+                        <div class="fruit-info">
+                        <div class="fruit-name">Apple</div>
+                        <div class="price">$2 each</div>
+                        <div class="stock">Stock: 15</div>
+                    </div>
+                    <input type="checkbox" name="fruits" value="Apple">
+                    <input type="number" name="qty_Apple" min="1" max="15" value="1" oninvalid="this.setCustomValidity('Quantity must be 1‑15')" oninput="this.setCustomValidity('')">
+                </div>
+                <div class="fruit-item">
+                    <img src="https://p1.ssl.qhimgs1.com/sdr/400__/t040a24d51069d3c901.jpg"
+                      <div class="fruit-name">Banana</div>
+                        <div class="price">$1 each</div>
+                        <div class="stock">Stock: 20</div>
+                    </div>
+                    <input type="checkbox" name="fruits" value="Banana">
+                    <input type="number" name="qty_Banana" min="1" max="20" value="1" oninvalid="this.setCustomValidity('Quantity must be 1‑20')" oninput="this.setCustomValidity('')">
+                </div>
+                <div class="fruit-item">
+                    <img src="https://p0.ssl.qhimgs1.com/sdr/400__/t01a06d2304ed7daa90.png" alt="Orange">
+                    <div class="fruit-info">
+                        <div class="fruit-name">Orange</div>
+                        <div class="price">$2 each</div>
+                        <div class="stock">Stock: 12</div>
+                    </div>
+                    <input type="checkbox" name="fruits" value="Orange">
+                    <input type="number" name="qty_Orange" min="1" max="12" value="1" oninvalid="this.setCustomValidity('Quantity must be 1‑12')" oninput="this.setCustomValidity('')">
+                </div>
+                <div class="fruit-item">
+                    <img src="https://p2.ssl.qhimgs1.com/sdr/400__/t01964330b0d13d0bb8.png" alt="Grape">
+                    <div class="fruit-info">
+                        <div class="fruit-name">Grape</div>
+                        <div class="price">$3 each</div>
+                        <div class="stock">Stock: 8</div>
+                    </div>
+                    <input type="checkbox" name="fruits" value="Grape">
+                    <input type="number" name="qty_Grape" min="1" max="8" value="1" oninvalid="this.setCustomValidity('Quantity must be 1‑8')" oninput="this.setCustomValidity('')">
+                </div>
+                <div class="fruit-item">
+                    <img src="https://p1.ssl.qhimgs1.com/sdr/400__/t04d7feee287aa93f11.jpg" alt="Mango">
+                    <div class="fruit-info">
+                        <div class="fruit-name">Mango</div>
+                        <div class="price">$4 each</div>
+                        <div class="stock">Stock: 10</div>
+                    </div>
+                    <input type="checkbox" name="fruits" value="Mango">
+                    <input type="number" name="qty_Mango" min="1" max="10" value="1" oninvalid="this.setCustomValidity('Quantity must be 1‑10')" oninput="this.setCustomValidity('')">
+                </div>
+                <div class="fruit-item">
+                      <img src="https://p0.ssl.qhimgs1.com/t0449db0f74fbe1b59a.jpg" alt="Strawberry">
+                    <div class="fruit-info">
+                       <div class="fruit-name">Strawberry</div>
+                        <div class="price">$3 each</div>
+                        <div class="stock">Stock: 14</div>
+                    </div>
+                    <input type="checkbox" name="fruits" value="Strawberry">
+                    <input type="number" name="qty_Strawberry" min="1" max="14" value="1" oninvalid="this.setCustomValidity('Quantity must be 1‑14')" oninput="this.setCustomValidity('')">
+                </div>
+                <div class="fruit-item">
+                     <img src="https://p2.ssl.qhimgs1.com/sdr/400__/t01c118d4057f590f32.jpg" alt="Peach">
+                    <div class="fruit-info">
+                        <div class="fruit-name">Peach</div>
+                        <div class="price">$3 each</div>
+                        <div class="stock">Stock: 9</div>
+                    </div>
+                    <input type="checkbox" name="fruits" value="Peach">
+                    <input type="number" name="qty_Peach" min="1" max="9" value="1" oninvalid="this.setCustomValidity('Quantity must be 1‑9')" oninput="this.setCustomValidity('')">
+                </div>
+                <div class="fruit-item">
+                     <img src="https://p1.ssl.qt01ac6f06b0e84d7947himgs1.com/sdr/400__/.jpg" alt="Pineapple">
+                    <div class="fruit-info">
+                        <div class="fruit-name">Pineapple</div>
+                        <div class="price">$5 each</div>
+                        <div class="stock">Stock: 7</div>
+                    </div>
+                    <input type="checkbox" name="fruits" value="Pineapple">
+                    <input type="number" name="qty_Pineapple" min="1" max="7" value="1" oninvalid="this.setCustomValidity('Quantity must be 1‑7')" oninput="this.setCustomValidity('')">
+                </div>
+                <div class="fruit-item">
+                     <img src="https://p2.ssl.qhimgs1.com/dr/400__/t04a5f017a56d2e1838.jpg"Watermelon">
+                    <div class="fruit-info">
+                        <div class="fruit-name">Watermelon</div>
+                        <div class="price">$6 each</div>
+                        <div class="stock">Stock: 6</div>
+                    </div>
+                    <input type="checkbox" name="fruits" value="Watermelon">
+                    <input type="number" name="qty_Watermelon" min="1" max="6" value="1" oninvalid="this.setCustomValidity('Quantity must be 1‑6')" oninput="this.setCustomValidity('')">
+                </div>
+                <div class="fruit-item">
+                     <img src="https://p1.ssl.qhimgs1.com/t04ba8a62bbc3703a2b.jpg" alt="Blueberry">
+                    <div class="fruit-info">
+                        <div class="fruit-name">Blueberry</div>
+                        <div class="price">$4 each</div>
+                        <div class="stock">Stock: 11</div>
+                    </div>
+                    <input type="checkbox" name="fruits" value="Blueberry">
+                    <input type="number" name="qty_Blueberry" min="1" max="11" value="1" oninvalid="this.setCustomValidity('Quantity must be 1‑11')" oninput="this.setCustomValidity('')">
+                </div>
+            </div>
+            <button type="submit">Next</button>
+        </form>
+    </div>
+</body>
+</html>

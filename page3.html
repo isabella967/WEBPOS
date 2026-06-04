@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Store Location Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-color: #ffcc99;
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30,30 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0' fill='%23ffaa66' opacity='0.25'/%3E%3Cpath d='M70,70 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0' fill='%23ff9955' opacity='0.2'/%3E%3Cpath d='M90,20 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0' fill='%23ffbb77' opacity='0.22'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            min-height: 100vh;
+            padding: 35px 25px;
+            overflow-y: auto;
+        }
+        .container {
+            background-color: #fff8f0;
+            padding: 40px 30px;
+            border-radius: 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            max-width: 440px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        h1 {
+            font-size: 38px;
+            color: #e6772e;
+            margin-bottom: 25px;
+            letter-spacing: 0.8px;
+        }
+        .map-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 35px;
+            min-height: 340px;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .map-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #cc6622;
+            font-weight: bold;
+        }
+        .selected-fruit {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+        .selected-fruit:hover {
+            transform: scale(1.05);
+        }
+        .selected-fruit img {
+            width: 65px;
+            height: 65px;
+            border-radius: 10px;
+        }
+        .fruit-label {
+            font-size: 15px;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+        .phone-info {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: #555;
+            font-weight: 500;
+        }
+        button {
+            padding: 18px 55px;
+            font-size: 24px;
+            background-color: #ff8833;
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #e6772e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Fruit List</h1>
+        <div class="phone-info">Your Registered Phone: {{phone}}</div>
+        <div class="map-box">
+            <div class="map-title">Your Selected Fruits </div>
+            {% for f in fruits %}
+                <div class="selected-fruit">
+                    {% if f == 'Apple' %}
+                         <img src="https://p1.ssl.qhimgs1.com/t04df772455c02de871.png">
+                        <div class="fruit-lable">Apple {{qtys[f]}}</div>
+                    {% elif f == 'Banana' %}
+                        <img src="https://p1.ssl.qhimgs1.com/sdr/400__/t040a24d51069d3c901.jpg">
+                        <div class="fruit-label">Banana {{qtys[f]}}</div>
+                    {% elif f == 'Orange' %}
+                         <img src="https://p0.ssl.qhimgs1.com/sdr/400__/t01a06d2304ed7daa90.png">
+                        <div class="fruit-label">Orange {{qtys[f]}}</div>
+                    {% elif f == 'Grape' %}
+                         <img src="https://p2.ssl.qhimgs1.com/sdr/400__/t01964330b0d13d0bb8.png">
+                        <div class="fruit-label">Grape {{qtys[f]}}</div>
+                    {% elif f == 'Mango' %}
+                         <img src="https://p1.ssl.qhimgs1.com/sdr/400__/t04d7feee287aa93f11.jpg">
+                        <div class="fruit-label">Mango {{qtys[f]}}</div>
+                    {% elif f == 'Strawberry' %}
+                         <img src="https://p0.ssl.qhimgs1.com/t0449db0f74fbe1b59a.jpg">
+                        <div class="fruit-label">Strawberry {{qtys[f]}}</div>
+                    {% elif f == 'Peach' %}
+                         <img src="https://p2.ssl.qhimgs1.com/sdr/400__/t01c118d4057f590f32.jpg">
+                        <div class="fruit-label">Peach {{qtys[f]}}</div>
+                    {% elif f == 'Pineapple' %}
+                        <img src="https://p3.ssl.qhimgs1.com/sdr/400__/t016a5ef4f2aba36509.png">
+                        <div class="fruit-label">Pineapple {{qtys[f]}}</div>
+                    {% elif f == 'Watermelon' %}
+                        <img src="https://p2.ssl.qhimgs1.com/dr/400__/t04a5f017a56d2e1838.jpg">
+                        <div class="fruit-label">Watermelon {{qtys[f]}}</div>
+                    {% elif f == 'Blueberry' %}
+                         <img src="https://p1.ssl.qhimgs1.com/t04ba8a62bbc3703a2b.jpg">
+                        <div class="fruit-label">Blueberry {{qtys[f]}}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <form action="/page4" method="POST">
+            <input type="hidden" name="phone" value="{{phone}}">
+            {% for f in fruits %}
+                <input type="hidden" name="fruits" value="{{f}}">
+                <input type="hidden" name="qty_{{f}}" value="{{qtys[f]}}">
+            {% endfor %}
+            <button type="submit">Next to Checkout</button>
+        </form>
+    </div>
+</body>
+</html>
